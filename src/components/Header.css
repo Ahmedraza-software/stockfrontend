@@ -1,0 +1,449 @@
+.navbar-minimal {
+  background-color: var(--navbar-bg);
+  border-bottom: none;
+  padding: 5rem 0 1.5rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: none;
+  overflow-y: visible;
+}
+
+.navbar-header {
+  text-align: left;
+  padding: 0.75rem 0 1.5rem 25rem;
+  border-bottom: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.navbar-header-content {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navbar-title-link {
+  text-decoration: none;
+}
+
+.navbar-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #999999;
+  margin: 0;
+  text-transform: lowercase;
+  transition: color 0.2s;
+}
+
+.navbar-title-link:hover .navbar-title {
+  color: #0066cc;
+}
+
+.nav-logout-header {
+  background-color: transparent;
+  color: #999999;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  cursor: pointer;
+  font-size: 0.7rem;
+  transition: color 0.2s;
+  text-transform: lowercase;
+  font-weight: 600;
+}
+
+.nav-logout-header:hover {
+  color: #0066cc;
+}
+
+.header-ticker-info {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.header-ticker-symbol {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #999999;
+  text-transform: uppercase;
+}
+
+.header-ticker-date {
+  font-size: 0.7rem;
+  color: #999999;
+}
+
+.header-rec-value {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.header-rec-value.rec-buy {
+  color: #28a745;
+}
+
+.header-rec-value.rec-sell {
+  color: #dc3545;
+}
+
+.header-rec-value.rec-hold {
+  color: #ffc107;
+}
+
+.navbar-content {
+  max-width: 1200px;
+  margin: 0;
+  padding: 1.5rem 0 1.5rem 25rem;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.navbar-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  color: #999999;
+  text-decoration: none;
+  font-size: 0.7rem;
+  transition: color 0.2s;
+  text-transform: lowercase;
+}
+
+.nav-link:hover {
+  color: #0066cc;
+}
+
+.nav-logout {
+  background-color: transparent;
+  color: #999999;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  cursor: pointer;
+  font-size: 0.7rem;
+  transition: color 0.2s;
+  text-transform: lowercase;
+}
+
+.nav-logout:hover {
+  color: #0066cc;
+}
+
+.navbar-divider {
+  width: 1px;
+  height: 20px;
+  background-color: var(--border-color);
+}
+
+.navbar-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.search-input-nav {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid #999999;
+  color: #999999;
+  padding: 0.3rem 0;
+  font-size: 0.7rem;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 120px;
+}
+
+.search-input-nav::placeholder {
+  color: #999999;
+  font-size: 0.65rem;
+  text-transform: lowercase;
+}
+
+.search-input-nav:focus {
+  border-bottom-color: #0066cc;
+  color: #0066cc;
+}
+
+.search-btn-nav {
+  background-color: transparent;
+  color: #999999;
+  border: 0.5px solid #999999;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.65rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 3px;
+  text-transform: lowercase;
+}
+
+.search-btn-nav:hover {
+  color: #0066cc;
+  border-color: #0066cc;
+}
+
+.popular-tickers {
+  padding: 1rem 0 1.5rem 25rem;
+}
+
+.tickers-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 20rem;
+  margin-top: 0.8rem;
+}
+
+.tickers-row-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.tickers-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.popular-label {
+  font-size: 0.65rem;
+  color: #999999;
+  margin: 0;
+  text-transform: lowercase;
+}
+
+.tickers-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ticker-tag {
+  background-color: transparent;
+  color: #999999;
+  border: 0.3px solid #999999;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.6rem;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.ticker-tag:hover {
+  color: #0066cc;
+  border-color: #0066cc;
+}
+
+.recommendation-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.rec-label {
+  font-size: 0.65rem;
+  color: #999999;
+  margin: 0;
+  text-transform: lowercase;
+}
+
+.rec-value {
+  font-size: 0.6rem;
+  font-weight: 600;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.rec-buy {
+  color: #28a745;
+}
+
+.rec-sell {
+  color: #dc3545;
+}
+
+.rec-hold {
+  color: #ffc107;
+}
+
+@media (max-width: 640px) {
+  .navbar-content {
+    padding: 1rem 1rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .navbar-title {
+    font-size: 0.8rem;
+  }
+
+  .nav-link {
+    font-size: 0.65rem;
+  }
+
+  .nav-logout {
+    font-size: 0.65rem;
+  }
+
+  .search-input-nav {
+    width: 100px;
+  }
+}
+
+.rec-value-with-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.download-btn-tiny {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 0.3px solid var(--text-primary);
+  padding: 0.15rem 0.4rem;
+  font-size: 0.55rem;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+  text-transform: lowercase;
+}
+
+.download-btn-tiny:hover {
+  color: #0066cc;
+  border-color: #0066cc;
+}
+
+.download-link {
+  background-color: transparent;
+  color: #999999;
+  border: none;
+  padding: 0;
+  font-size: 0.6rem;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.2s;
+  text-transform: lowercase;
+  margin-top: 0.3rem;
+}
+
+.download-link:hover {
+  color: #0066cc;
+}
+
+.current-ticker-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 0.5px solid var(--border-color);
+}
+
+.ticker-rec-line {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.ticker-date-line {
+  display: flex;
+  align-items: center;
+}
+
+.date-and-download {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.current-ticker-text {
+  font-size: 0.7rem;
+  color: #999999;
+  margin: 0;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.current-ticker-rec {
+  font-size: 0.7rem;
+  margin: 0;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.rec-label {
+  color: #999999;
+  text-transform: lowercase;
+}
+
+.rec-value {
+  text-transform: uppercase;
+}
+
+.current-ticker-rec.rec-buy .rec-value {
+  color: #28a745;
+}
+
+.current-ticker-rec.rec-sell .rec-value {
+  color: #dc3545;
+}
+
+.current-ticker-rec.rec-hold .rec-value {
+  color: #ffc107;
+}
+
+.current-ticker-date-text {
+  font-size: 0.7rem;
+  color: #999999;
+  margin: 0;
+}
+
+.download-report-btn {
+  background-color: transparent;
+  color: #999999;
+  border: none;
+  padding: 0;
+  font-size: 0.6rem;
+  cursor: pointer;
+  border-radius: 0;
+  transition: all 0.2s;
+  text-transform: lowercase;
+  font-weight: 400;
+  margin-top: 0.3rem;
+  text-decoration: underline;
+}
+
+.download-report-btn:hover {
+  color: #0066cc;
+}
+
+
+.recommendation-inline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  white-space: nowrap;
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 0.5px solid var(--border-color);
+}

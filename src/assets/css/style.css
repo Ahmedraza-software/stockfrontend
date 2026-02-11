@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;700&display=swap');
+
+* {
+    font-family: 'TASA Orbiter', sans-serif;
+}
+
+/* Light mode (default) */
+[data-theme='light'],
+:root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f5;
+    --text-primary: #000000;
+    --text-secondary: #666666;
+    --border-color: #e0e0e0;
+    --navbar-bg: #ffffff;
+}
+
+/* Dark mode */
+[data-theme='dark'] {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2B3035;
+    --text-primary: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    --border-color: #333333;
+    --navbar-bg: #1a1a1a;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'TASA Orbiter', sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.bg-light-dark {
+    background-color: var(--bg-secondary);
+}
+
+#root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.container {
+    flex: 1;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+/* Form elements */
+input, textarea, select {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+/* Buttons */
+.btn {
+    transition: all 0.2s;
+}
+
+.btn-info {
+    background-color: #0066cc;
+    border-color: #0066cc;
+    color: white;
+}
+
+.btn-info:hover {
+    background-color: #0052a3;
+    border-color: #0052a3;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #c82333;
+}
+
+/* Text utilities */
+.text-light {
+    color: var(--text-primary) !important;
+}
+
+.text-danger {
+    color: #dc3545 !important;
+}

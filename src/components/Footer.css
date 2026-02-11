@@ -1,0 +1,28 @@
+.footer {
+  margin-top: auto;
+  padding: 1rem 0;
+  background-color: var(--navbar-bg);
+}
+
+.footer-divider {
+  display: none;
+}
+
+.footer-text {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  margin: 0;
+  padding: 0 1.5rem;
+  text-transform: lowercase;
+}
+
+.footer-link {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  transition: all 0.2s;
+}
+
+.footer-link:hover {
+  color: var(--text-secondary);
+}
