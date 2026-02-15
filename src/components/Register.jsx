@@ -1,8 +1,9 @@
-import React, {useState} from 'react'
+import React, { useState } from 'react'
 import axios from 'axios'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faSpinner, faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
 import { Link } from 'react-router-dom'
+import './Auth.css'
 
 const Register = () => {
   const [username, setUsername] = useState('')
@@ -13,93 +14,92 @@ const Register = () => {
   const [success, setSuccess] = useState(false)
   const [loading, setLoading] = useState(false)
 
-  const handleRegistration = async (e) =>{
-    e.preventDefault();
-    setLoading(true);
+  const handleRegistration = async (e) => {
+    e.preventDefault()
+    setLoading(true)
     setErrors({})
-    
-    const userData = {
-      username, email, password
-    }
-    
-    try{
-      const response = await axios.post('http://127.0.0.1:8000/api/v1/register/', userData)
-      console.log('response.data==>', response.data)
-      console.log('Registration successful');
+
+    try {
+      await axios.post('http://127.0.0.1:8000/api/v1/register/', { username, email, password })
       setSuccess(true)
       setUsername('')
       setEmail('')
       setPassword('')
-    }catch(error){
-      const errorData = error.response?.data || {}
-      setErrors(errorData)
-      console.error('Registration error: ', errorData)
-    }finally{
+    } catch (error) {
+      setErrors(error.response?.data || {})
+    } finally {
       setLoading(false)
     }
   }
-  return (
-    <>
-    <div className='container'>
-        <div className="row justify-content-center">
-            <div className="col-md-6 bg-light-dark p-5 rounded">
-                <h3 className='text-light text-center mb-4'>Create an Account</h3>
-                <form onSubmit={handleRegistration}>
-                  <div className='mb-3'>
-                    <input type="text" className='form-control' placeholder='Username' value={username} onChange={(e) => setUsername(e.target.value)} required />
-                    <small>{errors.username && <div className='text-danger'>{errors.username}</div>}</small>
-                  </div>
-                    <div className='mb-3'>
-                      <input type="email" className='form-control' placeholder='Email address' value={email} onChange={(e) => setEmail(e.target.value)} required />
-                      <small>{errors.email && <div className='text-danger'>{errors.email}</div>}</small>
-                    </div>
-                    
-                    <div className='mb-3'>
-                      <div style={{ position: 'relative' }}>
-                        <input 
-                          type={showPassword ? 'text' : 'password'} 
-                          className='form-control' 
-                          placeholder='Set password (min 8 characters)' 
-                          value={password} 
-                          onChange={(e) => setPassword(e.target.value)} 
-                          required 
-                        />
-                        <button
-                          type='button'
-                          onClick={() => setShowPassword(!showPassword)}
-                          style={{
-                            position: 'absolute',
-                            right: '10px',
-                            top: '50%',
-                            transform: 'translateY(-50%)',
-                            background: 'none',
-                            border: 'none',
-                            cursor: 'pointer',
-                            color: '#999999'
-                          }}
-                        >
-                          <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} />
-                        </button>
-                      </div>
-                      <small>{errors.password && <div className='text-danger'>{errors.password}</div>}</small>
-                    </div>
-                    {success && <div className='alert alert-success'>Registration Successful! You can now login.</div>}
-                    {errors.error && <div className='alert alert-danger'>{errors.error}</div>}
-                    {loading ? (
-                      <button type='submit' className='btn btn-info d-block mx-auto' disabled><FontAwesomeIcon icon={faSpinner} spin /> Please wait...</button>
-                    ) : (
-                      <button type='submit' className='btn btn-info d-block mx-auto'>Register</button>
-                    )}
-                    
-                </form>
 
-                <div className='text-center mt-4'>
-                  <p className='text-light'>Already have an account? <Link to="/login" className='text-info'>Login here</Link></p>
-                </div>
+  return (
+    <div className='auth-container'>
+      <div className='auth-card'>
+        <h2 className='auth-title'>register</h2>
+        <p className='auth-subtitle'>create your account</p>
+
+        <form onSubmit={handleRegistration} className='auth-form'>
+          <div className='form-group'>
+            <input 
+              type="text" 
+              placeholder='username' 
+              value={username} 
+              onChange={(e) => setUsername(e.target.value)} 
+              required 
+            />
+            {errors.username && <span className='error-text'>{errors.username}</span>}
+          </div>
+
+          <div className='form-group'>
+            <input 
+              type="email" 
+              placeholder='email' 
+              value={email} 
+              onChange={(e) => setEmail(e.target.value)} 
+              required 
+            />
+            {errors.email && <span className='error-text'>{errors.email}</span>}
+          </div>
+
+          <div className='form-group'>
+            <div className='password-input'>
+              <input 
+                type={showPassword ? 'text' : 'password'} 
+                placeholder='password (min 8 characters)' 
+                value={password} 
+                onChange={(e) => setPassword(e.target.value)} 
+                required 
+              />
+              <button
+                type='button'
+                className='password-toggle'
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} />
+              </button>
             </div>
-        </div>
+            {errors.password && <span className='error-text'>{errors.password}</span>}
+          </div>
+
+          {success && <div className='alert alert-success'>registration successful! you can now login.</div>}
+          {errors.error && <div className='alert alert-danger'>{errors.error}</div>}
+
+          <button type='submit' className='btn btn-primary btn-block' disabled={loading}>
+            {loading ? (
+              <>
+                <FontAwesomeIcon icon={faSpinner} spin /> registering...
+              </>
+            ) : (
+              'register'
+            )}
+          </button>
+        </form>
+
+        <p className='auth-footer'>
+          already have an account? <Link to="/login">login here</Link>
+        </p>
+      </div>
     </div>
-    </>
   )
 }
 

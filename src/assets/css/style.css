@@ -1,28 +1,71 @@
-@import url('https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 * {
-    font-family: 'TASA Orbiter', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-/* Light mode (default) */
-[data-theme='light'],
+/* Design Tokens */
 :root {
+    /* Colors */
+    --color-primary: #0066cc;
+    --color-primary-dark: #0052a3;
+    --color-success: #28a745;
+    --color-warning: #ffc107;
+    --color-danger: #dc3545;
+    
+    /* Light Mode */
     --bg-primary: #ffffff;
-    --bg-secondary: #f5f5f5;
-    --text-primary: #000000;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #f0f2f5;
+    --text-primary: #1a1a1a;
     --text-secondary: #666666;
+    --text-tertiary: #999999;
     --border-color: #e0e0e0;
     --navbar-bg: #ffffff;
+    
+    /* Spacing Scale */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    
+    /* Typography */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 2rem;
+    
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-base: 0.2s ease;
+    --transition-slow: 0.3s ease;
 }
 
 /* Dark mode */
 [data-theme='dark'] {
-    --bg-primary: #1a1a1a;
-    --bg-secondary: #2B3035;
-    --text-primary: #e0e0e0;
+    --bg-primary: #0f0f0f;
+    --bg-secondary: #1a1a1a;
+    --bg-tertiary: #2a2a2a;
+    --text-primary: #f5f5f5;
     --text-secondary: #b0b0b0;
+    --text-tertiary: #808080;
     --border-color: #333333;
-    --navbar-bg: #1a1a1a;
+    --navbar-bg: #0f0f0f;
 }
 
 html, body {
@@ -33,12 +76,10 @@ html, body {
 body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    font-family: 'TASA Orbiter', sans-serif;
-    transition: background-color 0.3s, color 0.3s;
-}
-
-.bg-light-dark {
-    background-color: var(--bg-secondary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    transition: background-color var(--transition-slow), color var(--transition-slow);
 }
 
 #root {
@@ -53,6 +94,10 @@ body {
     flex: 1;
     background-color: var(--bg-primary);
     color: var(--text-primary);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+    width: 100%;
 }
 
 /* Form elements */
@@ -60,43 +105,165 @@ input, textarea, select {
     background-color: var(--bg-secondary);
     color: var(--text-primary);
     border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--font-size-base);
+    transition: all var(--transition-base);
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
 }
 
 input::placeholder, textarea::placeholder {
-    color: var(--text-secondary);
+    color: var(--text-tertiary);
 }
 
 /* Buttons */
 .btn {
-    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    border: 1px solid var(--text-primary);
+    background-color: transparent;
+    color: var(--text-primary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-transform: lowercase;
 }
 
-.btn-info {
-    background-color: #0066cc;
-    border-color: #0066cc;
-    color: white;
+.btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
 }
 
-.btn-info:hover {
-    background-color: #0052a3;
-    border-color: #0052a3;
+.btn-primary {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn-primary:hover {
+    border-color: var(--color-primary-dark);
+    color: var(--color-primary-dark);
+}
+
+.btn-secondary {
+    border-color: var(--text-secondary);
+    color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
 }
 
 .btn-danger {
-    background-color: #dc3545;
-    border-color: #dc3545;
+    border-color: var(--color-danger);
+    color: var(--color-danger);
 }
 
 .btn-danger:hover {
-    background-color: #c82333;
     border-color: #c82333;
+    color: #c82333;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 /* Text utilities */
-.text-light {
-    color: var(--text-primary) !important;
+.text-primary {
+    color: var(--text-primary);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+.text-tertiary {
+    color: var(--text-tertiary);
 }
 
 .text-danger {
-    color: #dc3545 !important;
+    color: var(--color-danger);
+}
+
+.text-success {
+    color: var(--color-success);
+}
+
+.text-warning {
+    color: var(--color-warning);
+}
+
+/* Utility classes */
+.bg-light-dark {
+    background-color: var(--bg-secondary);
+}
+
+.d-block {
+    display: block;
+}
+
+.d-flex {
+    display: flex;
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.mt-4 {
+    margin-top: var(--space-xl);
+}
+
+.mb-3 {
+    margin-bottom: var(--space-lg);
+}
+
+.mb-4 {
+    margin-bottom: var(--space-xl);
+}
+
+.p-5 {
+    padding: var(--space-xl);
+}
+
+.rounded {
+    border-radius: var(--radius-md);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-light {
+    color: var(--text-primary);
+}
+
+.alert {
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-md);
+}
+
+.alert-success {
+    background-color: rgba(40, 167, 69, 0.1);
+    color: var(--color-success);
+    border: 1px solid var(--color-success);
+}
+
+.alert-danger {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger);
 }

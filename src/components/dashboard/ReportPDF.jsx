@@ -49,7 +49,7 @@ export const generatePDF = async (ticker, data, reportRef) => {
     pdf.setFontSize(8)
     pdf.setTextColor(80, 80, 80)
     const metrics = [
-      `Current Price: $${data?.current_price?.toFixed(2) || 'N/A'}`,
+      `Current Price: ${data?.current_price?.toFixed(2) || 'N/A'}`,
       `Mean Squared Error (MSE): ${data?.mse?.toFixed(4) || 'N/A'}`,
       `Root Mean Squared Error (RMSE): ${data?.rmse?.toFixed(4) || 'N/A'}`,
       `R-Squared (R²): ${data?.r2?.toFixed(4) || 'N/A'}`,
@@ -98,16 +98,11 @@ export const generatePDF = async (ticker, data, reportRef) => {
     pdf.text('Analysis Charts', margin, yPosition)
     yPosition += 7
 
-    // Add charts if available
-    const chartImages = [
-      { img: data?.plot_img, label: 'Stock Price Chart' },
-      { img: data?.plot_100_dma, label: '100-Day Moving Average' },
-      { img: data?.plot_200_dma, label: '200-Day Moving Average' },
-      { img: data?.plot_prediction, label: 'Price Prediction' }
-    ]
-
-    for (const chart of chartImages) {
-      if (chart.img) {
+    // Capture charts from the report ref
+    if (reportRef) {
+      const chartContainers = reportRef.querySelectorAll('.chart-container')
+      
+      for (const chartContainer of chartContainers) {
         // Check if we need a new page
         if (yPosition > pageHeight - 80) {
           pdf.addPage()
@@ -115,18 +110,29 @@ export const generatePDF = async (ticker, data, reportRef) => {
           yPosition = margin
         }
 
-        // Add chart label
-        pdf.setFontSize(8)
-        pdf.setTextColor(80, 80, 80)
-        pdf.text(chart.label, margin, yPosition)
-        yPosition += 3
-
-        // Add chart image
         try {
-          pdf.addImage(chart.img, 'PNG', margin, yPosition, contentWidth, 50)
+          // Get chart title
+          const titleElement = chartContainer.querySelector('.chart-title')
+          const chartTitle = titleElement ? titleElement.textContent : 'Chart'
+          
+          // Add chart label
+          pdf.setFontSize(8)
+          pdf.setTextColor(80, 80, 80)
+          pdf.text(chartTitle, margin, yPosition)
+          yPosition += 3
+
+          // Capture chart as image
+          const canvas = await html2canvas(chartContainer, {
+            backgroundColor: '#1a1a1a',
+            scale: 2,
+            logging: false,
+          })
+          
+          const imgData = canvas.toDataURL('image/png')
+          pdf.addImage(imgData, 'PNG', margin, yPosition, contentWidth, 50)
           yPosition += 55
         } catch (e) {
-          console.error(`Error adding chart ${chart.label}:`, e)
+          console.error('Error capturing chart:', e)
         }
       }
     }
